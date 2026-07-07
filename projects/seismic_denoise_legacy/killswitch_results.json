@@ -1,0 +1,72 @@
+{
+  "n_patches": 200,
+  "pixel_correlation": {
+    "gaussian": {
+      "mean": -0.0002636606805026531,
+      "std": 0.004129817243665457
+    },
+    "gr": {
+      "mean": 0.0006860716384835541,
+      "std": 0.006144816987216473
+    }
+  },
+  "spatial_autocorrelation": {
+    "gaussian": {
+      "mean_abs_h": 0.0003018240503418568,
+      "mean_abs_v": 0.00013912957146271766
+    },
+    "gr": {
+      "mean_abs_h": 0.16624438785589155,
+      "mean_abs_v": 0.4321415737678471
+    },
+    "coherence_ratio_h": 550.799007291825
+  },
+  "fk_overlap": {
+    "gaussian": {
+      "bc": 0.29968716530802403,
+      "signal_region_noise_frac": 0.8767623847698791
+    },
+    "gr": {
+      "bc": 0.16724820691245124,
+      "gr_cone_signal_frac": 0.0006970654402859499,
+      "gr_cone_noise_frac": 0.6410347166279012,
+      "signal_region_noise_frac": 0.10200680388225777
+    }
+  },
+  "spectral_concentration": {
+    "gaussian": {
+      "top5pct": 0.06624976855872267,
+      "entropy": 0.9990306928649657
+    },
+    "gr": {
+      "top5pct": 0.8157916635194772,
+      "entropy": 0.7679525302154423
+    }
+  },
+  "local_coherence_ratio": {
+    "gaussian": {
+      "mean": 0.004652752075344324,
+      "std": 0.00025425516651012003
+    },
+    "gr": {
+      "mean": 0.004744118545204401,
+      "std": 0.0018124805064871907
+    }
+  },
+  "linear_filter_snr_gain": {
+    "gaussian": {
+      "mean": 6.353950023651123,
+      "std": 1.7509609460830688
+    },
+    "gr": {
+      "mean": 18.546035766601562,
+      "std": 9.336197853088379
+    }
+  },
+  "verdict": "PASS",
+  "interpretation": {
+    "core_finding": "GR is spatially coherent (500x higher autocorrelation), N2N cannot distinguish it from signal",
+    "key_finding": "GR IS f-k separable (Wiener +18.5dB) but N2N lacks oracle knowledge to exploit this",
+    "motivation": "Physics-guided teacher provides f-k domain knowledge that N2N cannot learn alone"
+  }
+}

@@ -1,0 +1,88 @@
+# 依赖说明
+
+本项目推荐使用你已有的 conda 环境：
+
+```powershell
+conda activate d2l
+```
+
+或在命令中使用：
+
+```powershell
+conda run -n d2l python ...
+```
+
+## 必需依赖
+
+```text
+torch
+numpy
+scipy
+matplotlib
+tqdm
+segyio
+pandas
+```
+
+对应 `requirements.txt`：
+
+```powershell
+pip install -r requirements.txt
+```
+
+## 各依赖用途
+
+```text
+torch:
+  模型、loss、AMP、DataLoader、checkpoint。
+
+numpy:
+  .npy/.npz 数据读写，FFT 指标，合成面波生成。
+
+scipy:
+  信号处理（Hilbert 变换备选）、插值、滤波辅助。
+
+matplotlib:
+  QC 图输出，包括 section、f-k spectrum、deep zoom、wiggle。
+
+tqdm:
+  训练进度条和数据处理进度显示。
+
+segyio:
+  Utah FORGE SEG-Y 文件读取和 .npy 转换。
+
+pandas:
+  实验结果汇总、CSV 输出、实验指标表格化。
+```
+
+## 可选依赖
+
+```text
+Optuna:
+  超参搜索（后期可选，不是当前必需，默认不安装）。
+```
+
+## 可选工具
+
+```text
+PowerShell:
+  运行 scripts\run_*.ps1 实验脚本。
+
+conda:
+  复用 d2l 环境，避免重复装 PyTorch。
+```
+
+## 快速检查
+
+```powershell
+Set-Location D:\seismic_swp_selfsup
+conda run -n d2l python -c "import torch, numpy, scipy, matplotlib, tqdm, segyio, pandas; print('all deps ok')"
+```
+
+如果 `segyio` 缺失：
+
+```powershell
+conda run -n d2l pip install segyio
+```
+
+注意：SEG-Y 数据处理需要 segyio；如果仅跑已转换的 npy/npz 数据和 smoke test，训练脚本可以先不依赖 segyio。

@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+
+# Data and generated artifacts
+/data/
+/datasets/
+/work/
+/experiments/
+/results/
+/results_server/
+notebooks/.ipynb_checkpoints/
+
+# Large scientific / model files
+*.npy
+*.npz
+*.mat
+*.sgy
+*.segy
+*.su
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.rar
+
+# Generated figures and reports
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.pdf
+*.pptx
+*.docx
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
